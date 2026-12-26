@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lewis Host</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="shell">
+  <aside>
+    <div class="brand"><span class="logo">&gt;_</span>Lewis Host</div>
+    <button class="primary" data-new>+ New project</button>
+    <nav id="list"></nav>
+    <form method="post" action="/logout"><button>Sign out</button></form>
+  </aside>
+  <main>
+    <div id="empty" class="empty">
+      <h2>Host your first project</h2>
+      <p>Upload or paste Python, JavaScript, TypeScript or shell code. Packages are detected and installed for you.</p>
+      <button class="primary" data-new>+ New project</button>
+    </div>
+    <div id="view" hidden style="display:contents">
+      <header>
+        <div><h1 id="title"></h1><span class="badge"><i class="dot" id="dot"></i><span id="status"></span></span></div>
+        <div class="row">
+          <button class="primary" id="start">Run</button>
+          <button id="restart">Redeploy</button>
+          <button id="stop">Stop</button>
+          <button class="danger" id="remove">Delete</button>
+        </div>
+      </header>
+      <div class="tabs"><button data-tab="console" class="on">Console</button><button data-tab="files">Code</button><button data-tab="settings">Settings</button></div>
+      <section class="pane" id="console">
+        <div id="log"></div>
+        <form id="input" class="row" style="flex-wrap:nowrap"><input placeholder="Send input to the running program" autocomplete="off"><button>Send</button></form>
+      </section>
+      <section class="pane" id="files" hidden>
+        <div class="row" style="flex-wrap:nowrap"><select id="file"></select><button id="save">Save</button><button class="primary" id="deploy">Save &amp; redeploy</button></div>
+        <textarea id="code" spellcheck="false"></textarea>
+      </section>
+      <section class="pane" id="settings" hidden>
+        <div><label for="name">Project name</label><input id="name"></div>
+        <div><label for="entry">File to run</label><select id="entry"></select></div>
+        <div><label for="env">Environment variables, one KEY=value per line (put bot tokens here)</label><textarea id="env" rows="6" placeholder="DISCORD_TOKEN=..." spellcheck="false"></textarea></div>
+        <div><label for="packages">Extra packages, separated by spaces (added to the detected ones)</label><input id="packages" placeholder="PyNaCl aiohttp"></div>
+        <div><button class="primary" id="apply">Save settings</button></div>
+      </section>
+    </div>
+  </main>
+</div>
+<dialog id="dialog">
+  <form id="create">
+    <h2>New project</h2>
+    <input name="name" placeholder="Name (optional)">
+    <div><label>Upload a file or a .zip of a project</label><input type="file" name="file" accept=".py,.js,.mjs,.cjs,.ts,.mts,.cts,.sh,.zip"></div>
+    <div><label>Or paste code</label>
+      <select name="filename"><option value="bot.py">Python</option><option value="bot.js">JavaScript</option><option value="bot.ts">TypeScript</option><option value="start.sh">Shell</option></select></div>
+    <textarea name="code" rows="10" spellcheck="false"></textarea>
+    <div class="row" style="justify-content:flex-end"><button type="button" id="cancel">Cancel</button><button class="primary">Create &amp; run</button></div>
+  </form>
+  <p class="error" id="createError"></p>
+</dialog>
+<div id="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
